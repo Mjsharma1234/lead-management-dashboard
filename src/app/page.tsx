@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { fetchLeadSheet, isSheetsConfigured } from "@/lib/sheets";
+import { fetchLeadSheet } from "@/lib/sheets";
 import CrmDashboard from "@/components/CrmDashboard";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +13,7 @@ const NAV_ITEMS = [
   { icon: "fa-gear", label: "Settings" },
 ];
 
-function Shell({ children }: { children: ReactNode }) {
+function Shell({ children, demoBanner }: { children: ReactNode; demoBanner?: boolean }) {
   return (
     <div className="crm-app">
       <aside className="crm-sidebar">
@@ -42,6 +42,28 @@ function Shell({ children }: { children: ReactNode }) {
             <div className="crm-avatar">DP</div>
           </div>
         </div>
+        {demoBanner && (
+          <div
+            style={{
+              background: "linear-gradient(90deg,#2563eb11,#7c3aed11)",
+              border: "1px solid #7c3aed44",
+              borderRadius: 8,
+              padding: "10px 16px",
+              marginBottom: 16,
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              fontSize: 13,
+              color: "var(--text-secondary)",
+            }}
+          >
+            <i className="fa-solid fa-circle-info" style={{ color: "#7c3aed" }} />
+            <span>
+              <strong style={{ color: "var(--text-primary)" }}>Demo mode</strong> — showing sample
+              data. Connect Google Sheets credentials in Vercel to see live leads.
+            </span>
+          </div>
+        )}
         {children}
       </main>
     </div>
@@ -49,33 +71,10 @@ function Shell({ children }: { children: ReactNode }) {
 }
 
 export default async function Home() {
-  if (!isSheetsConfigured()) {
-    return (
-      <Shell>
-        <div className="crm-table-card" style={{ padding: 24 }}>
-          <h2 style={{ marginTop: 0 }}>Google Sheets not configured</h2>
-          <p style={{ color: "var(--text-secondary)" }}>
-            Set these environment variables (in <code>.env.local</code> for local dev, or in Vercel → Project →
-            Settings → Environment Variables for the deployed site), then reload:
-          </p>
-          <ul>
-            <li><code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code></li>
-            <li><code>GOOGLE_PRIVATE_KEY</code></li>
-            <li><code>GOOGLE_SHEET_ID</code></li>
-            <li><code>GOOGLE_SHEET_TAB</code> (optional — defaults to the first tab)</li>
-          </ul>
-          <p style={{ color: "var(--text-secondary)" }}>
-            The service account email must be shared as at least a Viewer on the target Google Sheet.
-          </p>
-        </div>
-      </Shell>
-    );
-  }
-
   try {
-    const { headers, rows } = await fetchLeadSheet();
+    const { headers, rows, isDemo } = await fetchLeadSheet();
     return (
-      <Shell>
+      <Shell demoBanner={isDemo}>
         <CrmDashboard headers={headers} rows={rows} />
       </Shell>
     );
@@ -90,3 +89,4 @@ export default async function Home() {
     );
   }
 }
+
