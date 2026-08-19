@@ -1,0 +1,4077 @@
+{
+  "name": "lead managemnt system",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1NEEmrQhRC0cGLyYKa0qTr5e72Iub38_tZFs4l37PwTk",
+          "mode": "list",
+          "cachedResultName": "Form Submission Outbound Caller",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NEEmrQhRC0cGLyYKa0qTr5e72Iub38_tZFs4l37PwTk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NEEmrQhRC0cGLyYKa0qTr5e72Iub38_tZFs4l37PwTk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now.format('yyyy-MM-dd hh:mm a') }}",
+            "Name": "={{ $json.Name }}",
+            "Phone": "={{ $json['Phone Number'] }}",
+            "Email": "={{ $json.Email }}",
+            "Company": "={{ $json['Company Name'] }}",
+            "Role": "={{ $json.Role }}",
+            "Request": "={{ $json.Request }}",
+            "Company Size": "={{ $json['Company Size'] }}",
+            "Status": "Incorrect Phone #"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Request",
+              "displayName": "Request",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Size",
+              "displayName": "Company Size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service Interest",
+              "displayName": "Service Interest",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Motivation",
+              "displayName": "Motivation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Past Experience",
+              "displayName": "Past Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Intent?",
+              "displayName": "Intent?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3600,
+        -352
+      ],
+      "id": "e2eb98f2-330d-41e7-90b8-df53941c8263",
+      "name": "Log Incorrect Phone",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1HO47oLZuxcHJWdI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e68a68dc-720b-423e-84f5-1b7aa9238daa",
+              "leftValue": "={{ $json[\"Phone Number\"] }}",
+              "rightValue": "incorrect format",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -3824,
+        -256
+      ],
+      "id": "155f8f52-c3bf-42ff-911d-234ffc30fdb6",
+      "name": "Incorrect Phone?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.vapi.ai/call",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"assistantId\": \"87c21948-884d-4e20-82e2-abd208c1ae0b\",\n  \"phoneNumberId\": \"8bdee326-7e7e-4ca4-9974-c4772bce70b6\",\n  \"customers\": [\n    {\n      \"number\": \"+{{ $json.Phone }}\"\n    }\n  ],\n  \"assistantOverrides\": {\n    \"variableValues\": {\n      \"lead_name\": \"{{ $json['First Name'] }}\",\n      \"email\" : \"{{ $json.Email }}\"\n    }\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -3600,
+        -160
+      ],
+      "id": "9ec64c99-efe7-4826-b5b7-e5e78826403a",
+      "name": "Call Lead",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "7AaEj1Y2j92fOd7k",
+          "name": "vapi"
+        },
+        "httpHeaderAuth": {
+          "id": "BG9gnomzBvNUfDN8",
+          "name": "vapi 2"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -3376,
+        -160
+      ],
+      "id": "ce16a18e-86ef-49e4-89e2-e783b590b48b",
+      "name": "Wait",
+      "webhookId": "7f524fb2-74b6-4b8e-b9eb-8fbc78c891fa"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.vapi.ai/call/{{ $('Call Lead').item.json.results[0].id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -3152,
+        -160
+      ],
+      "id": "6e3b9844-baf6-40d5-86bf-fe332ad907b7",
+      "name": "Get Call Details",
+      "executeOnce": true,
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "7AaEj1Y2j92fOd7k",
+          "name": "vapi"
+        },
+        "httpHeaderAuth": {
+          "id": "BG9gnomzBvNUfDN8",
+          "name": "vapi 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "73716a76-22fa-4f8c-880f-b76350b436f9",
+              "leftValue": "={{ $json.endedReason }}",
+              "rightValue": "voicemail",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2480,
+        -280
+      ],
+      "id": "76ca54c5-b57b-4f01-8f26-764bc39b1243",
+      "name": "Voicemail?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "30c7ebf4-6de9-49f3-9a27-b7f3a7e2b558",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ended",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2704,
+        -232
+      ],
+      "id": "9961883d-2851-48c0-ae03-bf7a569f479b",
+      "name": "Ended?"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -2480,
+        -64
+      ],
+      "id": "91b80b32-c845-4ded-8fba-44f96b826e27",
+      "name": "Polling",
+      "webhookId": "2c866267-82c9-4178-8f2f-fc4040a7fb22"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -2928,
+        -232
+      ],
+      "id": "ddbd92e1-2a30-4fe9-983a-0b62ad69890b",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM",
+          "mode": "list",
+          "cachedResultName": "ai calling summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1613321853,
+          "mode": "list",
+          "cachedResultName": "pan india copy",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit#gid=1613321853"
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -4720,
+        -184
+      ],
+      "id": "5e3626f4-2c0b-4b67-82c2-ca99fd2c9942",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1HO47oLZuxcHJWdI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -4048,
+        -184
+      ],
+      "id": "71b9369e-6221-4104-a702-0c7670453716",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me",
+      "typeVersion": 1,
+      "position": [
+        -2032,
+        -136
+      ],
+      "id": "b60be027-9e4b-4810-a9af-2ccd78e0542b"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/30 * * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -5168,
+        -184
+      ],
+      "id": "121dab17-3c44-42ee-99fe-9090ba30a7e9",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a5e627d9-c3f4-476f-82a5-efb7ab1108c5",
+              "leftValue": "={{\n  (() => {\n    const dt = DateTime.fromFormat($json.Time, 'dd/MM/yyyy HH:mm:ss', { zone: 'Asia/Kolkata' });\n    return (dt.isValid) ? dt : DateTime.fromISO('2000-01-01');\n  })()\n}}",
+              "rightValue": "={{ $now.setZone('Asia/Kolkata').startOf('day') }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "after"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -4496,
+        -184
+      ],
+      "id": "04c3f34f-578c-4a79-a73b-d218688560b5",
+      "name": "Filter1"
+    },
+    {
+      "parameters": {
+        "jsCode": "/*\n==========================================================\nn8n Code Node - Smart Lead Filter\n==========================================================\n\nThis code works PHONE NUMBER wise only.\n\nRules:\n\n1. Ignore Name completely.\n   Matching is done only using Phone Number.\n\n2. Check COMPLETE history of every Phone Number.\n\nExample:\n\nDeepak\n\nCall 1 -> FALSE\nCall 2 -> TRUE\n\nResult:\n❌ Call 1 will NOT be returned.\n❌ Call 2 will NOT be returned.\n\nReason:\nOnce ANY record of the same phone number becomes TRUE,\nthat phone number is permanently excluded.\n\n----------------------------------------------------------\n\n3. Only pending leads are allowed.\n\nPending means:\n- FALSE\n- BLANK\n\nBooked means:\n- TRUE\n\nIf ANY record of the phone number is TRUE,\nall records of that phone number are removed.\n\n----------------------------------------------------------\n\n4. Maximum Call Limit\n\nIf a phone number already has 4 or more calls\nin Google Sheet,\n\n❌ Do not return that phone number.\n\n----------------------------------------------------------\n\n5. Remove Duplicate Numbers\n\nIf multiple pending rows exist for the same phone,\nreturn only one row.\n\n==========================================================\n*/\n\nconst rows = items.map(item => item.json);\n\n// --------------------------------------------\n// Build complete phone history\n// --------------------------------------------\n\nconst phoneHistory = {};\n\nfor (const row of rows) {\n\n    const phone = String(\n        row[\"Proper Phone Number\"] ??\n        row[\"Phone\"] ??\n        \"\"\n    )\n    .replace(/\\D/g, \"\")\n    .slice(-10);\n\n    if (!phone) continue;\n\n    if (!phoneHistory[phone]) {\n        phoneHistory[phone] = {\n            calls: 0,\n            booked: false\n        };\n    }\n\n    // Count every call\n    phoneHistory[phone].calls++;\n\n    // Read appointment status\n    const status = String(\n        row[\"appointment booked or not\"] ?? \"\"\n    )\n    .trim()\n    .toLowerCase();\n\n    // If ANY row has TRUE\n    if (\n        status === \"true\" ||\n        status === \"yes\" ||\n        status === \"1\"\n    ) {\n        phoneHistory[phone].booked = true;\n    }\n\n}\n\n// --------------------------------------------\n// Final Filtering\n// --------------------------------------------\n\nconst output = [];\nconst addedPhones = new Set();\n\nfor (const row of rows) {\n\n    const phone = String(\n        row[\"Proper Phone Number\"] ??\n        row[\"Phone\"] ??\n        \"\"\n    )\n    .replace(/\\D/g, \"\")\n    .slice(-10);\n\n    if (!phone) continue;\n\n    const history = phoneHistory[phone];\n\n    // Rule 1\n    // Appointment already booked\n    if (history.booked) {\n        continue;\n    }\n\n    // Rule 2\n    // Already called 4 times\n    if (history.calls >= 4) {\n        continue;\n    }\n\n    // Rule 3\n    // Current row must be FALSE or BLANK only\n    const status = String(\n        row[\"appointment booked or not\"] ?? \"\"\n    )\n    .trim()\n    .toLowerCase();\n\n    if (\n        status !== \"\" &&\n        status !== \"false\" &&\n        status !== \"0\" &&\n        status !== \"no\"\n    ) {\n        continue;\n    }\n\n    // Rule 4\n    // Remove duplicate phone numbers\n    if (addedPhones.has(phone)) {\n        continue;\n    }\n\n    addedPhones.add(phone);\n\n    output.push({\n        json: row\n    });\n\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -4272,
+        -184
+      ],
+      "id": "36fab606-3c81-438e-9a44-26d122a15882",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c111fe48-38bf-45aa-aa09-64da5d287f6a",
+              "leftValue": "={{ new Date().toLocaleString('en-US', {timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false}) }}",
+              "rightValue": 7,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "f6fe1c6a-e91c-4bc8-b551-0416a84d936c",
+              "leftValue": "={{ parseInt(new Date().toLocaleString('en-US',              {timeZone: 'Asia/Kolkata', hour: '2-digit',              hour12: false})) }}",
+              "rightValue": 23,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -4944,
+        -184
+      ],
+      "id": "33c4540a-56a0-4d24-97c8-7fbfd03b737a",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM",
+          "mode": "list",
+          "cachedResultName": "ai calling summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1613321853,
+          "mode": "list",
+          "cachedResultName": "pan india copy",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit#gid=1613321853"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Phone": "={{ $('Loop Over Items').item.json.Phone }}",
+            "name": "={{ $('Loop Over Items').item.json.name }}",
+            "City": "={{ $('Loop Over Items').item.json.City }}",
+            "Company Name": "={{ $('Loop Over Items').item.json[\"Company Name\"] }}",
+            "Job Title": "={{ $('Loop Over Items').item.json[\"Job Title\"] }}",
+            "Website": "={{ $('Loop Over Items').item.json.Website }}",
+            "Have you launched your product?": "={{ $('Loop Over Items').item.json[\"Have you launched your product?\"] }}",
+            "What do you sell?": "={{ $('Loop Over Items').item.json[\"What do you sell?\"] }}",
+            "Where do you sell?": "={{ $('Loop Over Items').item.json[\"Where do you sell?\"] }}",
+            "In which locations do you sell?": "={{ $('Loop Over Items').item.json[\"In which locations do you sell?\"] }}",
+            "Are you running Meta ads?": "={{ $('Loop Over Items').item.json[\"Are you running Meta ads?\"] }}",
+            "What is your team size?": "={{ $('Loop Over Items').item.json[\"What is your team size?\"] }}",
+            "When do you plan to start Celebrity Endorsement?": "={{ $('Loop Over Items').item.json[\"When do you plan to start Celebrity Endorsement?\"] }}",
+            "Your Product / Service Category?": "={{ $('Loop Over Items').item.json[\"Your Product / Service Category?\"] }}",
+            "Proper Phone Number": "={{ $('Loop Over Items').item.json[\"Proper Phone Number\"] }}",
+            "First Name": "={{ $('Loop Over Items').item.json[\"First Name\"] }}",
+            "Meeting time": "={{ $('Ended?').item.json.artifact.structuredOutputs[\"9efac132-10ea-4127-a0c4-d8f1c746b9f8\"].result }}",
+            "Meeting date": "={{ $('Ended?').item.json.artifact.structuredOutputs[\"fc3c1520-4e0d-44ad-8344-33ef41d70df5\"].result }}",
+            "Call Status": "={{ $('Ended?').item.json.artifact.structuredOutputs[\"0bfc1a02-c709-4b36-b3b0-d6fd21e96d36\"].result }}",
+            "Summary": "={{ $('Ended?').item.json.artifact.structuredOutputs[\"021114f2-6b3d-4f5a-8f2b-35b9d5dbaab2\"].result }}",
+            "appointment booked or not": "={{ $('Ended?').item.json.artifact.structuredOutputs[\"3a5baab2-c984-40f4-bad4-71a7d36787a0\"].result }}",
+            "Time": "={{$now.setZone('Asia/Kolkata').toFormat('dd/MM/yyyy hh:mm:ss a')}}",
+            "Audio Link": "=https://dashboard.vapi.ai/calls/{{ $json.id }}",
+            "EMAIL": "={{ $('Code in JavaScript').item.json.EMAIL }}",
+            "meeting by team": "={{ $('Code in JavaScript').item.json['meeting by team'] }}"
+          },
+          "matchingColumns": [
+            "Phone"
+          ],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "EMAIL",
+              "displayName": "EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Have you launched your product?",
+              "displayName": "Have you launched your product?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "What do you sell?",
+              "displayName": "What do you sell?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Where do you sell?",
+              "displayName": "Where do you sell?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "In which locations do you sell?",
+              "displayName": "In which locations do you sell?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Are you running Meta ads?",
+              "displayName": "Are you running Meta ads?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "What is your team size?",
+              "displayName": "What is your team size?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "When do you plan to start Celebrity Endorsement?",
+              "displayName": "When do you plan to start Celebrity Endorsement?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Your Product / Service Category?",
+              "displayName": "Your Product / Service Category?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Proper Phone Number",
+              "displayName": "Proper Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting date",
+              "displayName": "Meeting date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting time",
+              "displayName": "Meeting time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Call Status",
+              "displayName": "Call Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "appointment booked or not",
+              "displayName": "appointment booked or not",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Audio Link",
+              "displayName": "Audio Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ZoomMantra Feedback AI QC ",
+              "displayName": "ZoomMantra Feedback AI QC ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " TEam action",
+              "displayName": " TEam action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Deepak Action",
+              "displayName": "Deepak Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TEam action",
+              "displayName": "TEam action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Allocated to ",
+              "displayName": "Allocated to ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "meeting by team",
+              "displayName": "meeting by team",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2256,
+        -352
+      ],
+      "id": "5c17a13f-25e2-49b2-98cc-fd264b68b3ea",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1HO47oLZuxcHJWdI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "205a1963-1aaa-46c3-917e-0f54f600aa3e",
+      "name": "Every 15 Minutes2",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -5168,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/export?format=csv&gid=957332214",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "f3d1907a-060a-4702-afd9-b2ab705604b2",
+      "name": "Fetch Leads Sheet1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -4944,
+        256
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMj3fEfOV9LNeg7n",
+          "name": "VAPI TEST"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/export?format=csv&gid=1977621441",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "178be6e2-09f7-49e6-b10c-1f40811b738b",
+      "name": "Fetch Log Sheet1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -4720,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\nfunction parseCSVLine(line) {\n  const result = []; let inQ = false, cur = '';\n  for (const c of line) {\n    if (c === '\"') inQ = !inQ;\n    else if (c === ',' && !inQ) { result.push(cur); cur = ''; }\n    else cur += c;\n  }\n  result.push(cur);\n  return result;\n}\nfunction parseCSV(raw) {\n  if (!raw) return [];\n  const lines = raw.split('\\n').filter(l => l.trim());\n  if (!lines.length) return [];\n  const headers = parseCSVLine(lines[0]).map(h => h.trim().replace(/^\"|\"$/g,''));\n  const rows = [];\n  for (let i = 1; i < lines.length; i++) {\n    const vals = parseCSVLine(lines[i]);\n    const row = {};\n    headers.forEach((h, idx) => { row[h] = (vals[idx]||'').trim().replace(/^\"|\"$/g,''); });\n    rows.push(row);\n  }\n  return rows;\n}\nfunction S(v) { return (v===undefined||v===null)?'':String(v).trim(); }\nfunction pick(obj, keys) { for(const k of keys){const v=S(obj[k]);if(v)return v;} return ''; }\n\nconst nowTZ = $now.setZone('Asia/Kolkata');\nconst todayStr = nowTZ.toFormat('yyyy-MM-dd');\nconst sentAt = nowTZ.toFormat('dd/MM/yyyy hh:mm:ss a');\n\nif (nowTZ.hour < 9 || nowTZ.hour >= 21) {\n  return [{ json: { skip: true, msg: 'Outside business hours' } }];\n}\n\nconst leadsRaw = S($('Fetch Leads Sheet1').first().json.data);\nconst logRaw = S($('Fetch Log Sheet1').first().json.data);\nconst allRows = parseCSV(leadsRaw);\nconst logRows = parseCSV(logRaw);\n\nconst alreadySent = new Set();\nfor (const r of logRows) {\n  const p = S(pick(r, ['Phone','phone','number','Phone Number'])).replace(/[^0-9]/g,'');\n  if (p) alreadySent.add(p);\n}\n\nconst staticData = $getWorkflowStaticData('global');\nif (!staticData.sentFalse) staticData.sentFalse = {};\n\nconst BOOKED = ['appointment booked or not','Appointment Booked or Not','Booked','Status','status'];\nconst NAMES  = ['Name','name','First Name','Contact Name','Full Name'];\nconst PHONES = ['Phone','phone','Mobile','number','Proper Phone Number','Phone Number'];\nconst DATES  = ['Date','date','Meeting Date','Meeting date','Event Date','Call Date','Created At'];\n\nconst toSend = [];\nfor (const row of allRows) {\n  const status = S(pick(row, BOOKED)).toUpperCase();\n  if (status !== 'FALSE') continue;\n\n  const rowDate = S(pick(row, DATES));\n  if (rowDate) {\n    try {\n      const normalized = rowDate.replace(/\\//g,'-');\n      const d = new Date(normalized);\n      if (!isNaN(d.getTime())) {\n        const ds = d.toISOString().split('T')[0];\n        if (ds !== todayStr) continue;\n      }\n    } catch(e) {}\n  }\n\n  const phone = S(pick(row, PHONES)).replace(/[^0-9]/g,'');\n  if (phone.length < 10) continue;\n  if (alreadySent.has(phone) || staticData.sentFalse[phone]) continue;\n\n  const name = S(pick(row, NAMES)).split(' ')[0] || 'there';\n  toSend.push({ phone, name, skip: false, template: 'falsetemplate', sentAt });\n  staticData.sentFalse[phone] = nowTZ.toISO();\n}\n\nif (toSend.length === 0) return [{ json: { skip: true, msg: 'No FALSE entries today' } }];\nreturn toSend.map(i => ({ json: i }));\n"
+      },
+      "id": "8737b70e-5d2e-4082-a757-1604557b0a28",
+      "name": "Process FALSE Leads1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -4496,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.skip }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              },
+              "rightValue": true,
+              "id": "237d6a4b-4b03-42b0-81e6-4aa924a408ee"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c8ac62a8-d74c-48f4-87b6-eead156948fa",
+      "name": "Skip if Empty1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -4272,
+        256
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "f012f154-bef0-4e88-826a-07d8516a857c",
+      "name": "Nothing To Do1",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -4048,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.chakrahq.com/v1/ext/plugin/whatsapp/44c9b8ff-cb9c-4cd6-a302-80d1b9d4c56d/api/v19.0/1008799495660939/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $json.phone }}\",\n  \"type\": \"template\",\n  \"template\": {\n    \"name\": \"falsetemplate\",\n    \"language\": {\n      \"code\": \"en_US\"\n    },\n    \"components\": [\n      {\n        \"type\": \"body\",\n        \"parameters\": [\n          {\n            \n            \"type\": \"text\",\n            \"parameter_name\": \"name\",\n            \"text\": \"{{ $json.name }}\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+        "options": {}
+      },
+      "id": "e17122ba-2071-44f2-89ad-4f9df67a6fa1",
+      "name": "Send WhatsApp ChakraHQ1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -3824,
+        280
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UF2X9sRjQDFcKgzq",
+          "name": "chaqra hq"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM",
+          "mode": "list",
+          "cachedResultName": "ai calling summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1977621441,
+          "mode": "list",
+          "cachedResultName": "whatapp follow up",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit#gid=1977621441"
+        },
+        "columns": {
+          "0": "{",
+          "1": "{",
+          "2": " ",
+          "3": "J",
+          "4": "S",
+          "5": "O",
+          "6": "N",
+          "7": ".",
+          "8": "s",
+          "9": "t",
+          "10": "r",
+          "11": "i",
+          "12": "n",
+          "13": "g",
+          "14": "i",
+          "15": "f",
+          "16": "y",
+          "17": "(",
+          "18": "{",
+          "19": "\n",
+          "20": " ",
+          "21": " ",
+          "22": " ",
+          "23": " ",
+          "24": " ",
+          "25": " ",
+          "26": " ",
+          "27": " ",
+          "28": "m",
+          "29": "a",
+          "30": "p",
+          "31": "p",
+          "32": "i",
+          "33": "n",
+          "34": "g",
+          "35": "M",
+          "36": "o",
+          "37": "d",
+          "38": "e",
+          "39": ":",
+          "40": " ",
+          "41": "'",
+          "42": "d",
+          "43": "e",
+          "44": "f",
+          "45": "i",
+          "46": "n",
+          "47": "e",
+          "48": "B",
+          "49": "e",
+          "50": "l",
+          "51": "o",
+          "52": "w",
+          "53": "'",
+          "54": ",",
+          "55": "\n",
+          "56": " ",
+          "57": " ",
+          "58": " ",
+          "59": " ",
+          "60": " ",
+          "61": " ",
+          "62": " ",
+          "63": " ",
+          "64": "v",
+          "65": "a",
+          "66": "l",
+          "67": "u",
+          "68": "e",
+          "69": ":",
+          "70": " ",
+          "71": "{",
+          "72": "\n",
+          "73": " ",
+          "74": " ",
+          "75": " ",
+          "76": " ",
+          "77": " ",
+          "78": " ",
+          "79": " ",
+          "80": " ",
+          "81": " ",
+          "82": " ",
+          "83": "P",
+          "84": "h",
+          "85": "o",
+          "86": "n",
+          "87": "e",
+          "88": ":",
+          "89": " ",
+          "90": "$",
+          "91": "j",
+          "92": "s",
+          "93": "o",
+          "94": "n",
+          "95": ".",
+          "96": "p",
+          "97": "h",
+          "98": "o",
+          "99": "n",
+          "100": "e",
+          "101": ",",
+          "102": "\n",
+          "103": " ",
+          "104": " ",
+          "105": " ",
+          "106": " ",
+          "107": " ",
+          "108": " ",
+          "109": " ",
+          "110": " ",
+          "111": " ",
+          "112": " ",
+          "113": "N",
+          "114": "a",
+          "115": "m",
+          "116": "e",
+          "117": ":",
+          "118": " ",
+          "119": "$",
+          "120": "j",
+          "121": "s",
+          "122": "o",
+          "123": "n",
+          "124": ".",
+          "125": "n",
+          "126": "a",
+          "127": "m",
+          "128": "e",
+          "129": ",",
+          "130": "\n",
+          "131": " ",
+          "132": " ",
+          "133": " ",
+          "134": " ",
+          "135": " ",
+          "136": " ",
+          "137": " ",
+          "138": " ",
+          "139": " ",
+          "140": " ",
+          "141": "T",
+          "142": "e",
+          "143": "m",
+          "144": "p",
+          "145": "l",
+          "146": "a",
+          "147": "t",
+          "148": "e",
+          "149": ":",
+          "150": " ",
+          "151": "$",
+          "152": "j",
+          "153": "s",
+          "154": "o",
+          "155": "n",
+          "156": ".",
+          "157": "t",
+          "158": "e",
+          "159": "m",
+          "160": "p",
+          "161": "l",
+          "162": "a",
+          "163": "t",
+          "164": "e",
+          "165": ",",
+          "166": "\n",
+          "167": " ",
+          "168": " ",
+          "169": " ",
+          "170": " ",
+          "171": " ",
+          "172": " ",
+          "173": " ",
+          "174": " ",
+          "175": " ",
+          "176": " ",
+          "177": "S",
+          "178": "e",
+          "179": "n",
+          "180": "t",
+          "181": "A",
+          "182": "t",
+          "183": ":",
+          "184": " ",
+          "185": "$",
+          "186": "j",
+          "187": "s",
+          "188": "o",
+          "189": "n",
+          "190": ".",
+          "191": "s",
+          "192": "e",
+          "193": "n",
+          "194": "t",
+          "195": "A",
+          "196": "t",
+          "197": "\n",
+          "198": " ",
+          "199": " ",
+          "200": " ",
+          "201": " ",
+          "202": " ",
+          "203": " ",
+          "204": " ",
+          "205": " ",
+          "206": "}",
+          "207": "\n",
+          "208": " ",
+          "209": " ",
+          "210": " ",
+          "211": " ",
+          "212": " ",
+          "213": " ",
+          "214": "}",
+          "215": ")",
+          "216": " ",
+          "217": "}",
+          "218": "}",
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Loop Over Items2').item.json.name }}",
+            "Phone": "={{ $('Loop Over Items2').item.json.phone }}",
+            "FALSE": "=false send ,{{$now.setZone('Asia/Kolkata').toFormat('dd/MM/yyyy hh:mm:ss a')}}"
+          },
+          "matchingColumns": [
+            "Phone"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Meeting Date",
+              "displayName": "Meeting Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Meeting Time",
+              "displayName": "Meeting Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "immediate",
+              "displayName": "immediate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "6 hours",
+              "displayName": "6 hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "2 hours",
+              "displayName": "2 hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "15 min",
+              "displayName": "15 min",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "FALSE",
+              "displayName": "FALSE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "meet link",
+              "displayName": "meet link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "85f4e1ab-5be7-4078-8fa7-1411fd0614b5",
+      "name": "Log to Sheet1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3600,
+        280
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1HO47oLZuxcHJWdI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -4048,
+        352
+      ],
+      "id": "a0b88d40-a4cf-4fff-8420-3d4e0135e1fc",
+      "name": "Loop Over Items2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me2",
+      "typeVersion": 1,
+      "position": [
+        -3152,
+        352
+      ],
+      "id": "55377659-f033-4d66-8dcd-a447a5c0c447",
+      "placeholder": true
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -3376,
+        280
+      ],
+      "id": "2d4d39d4-e4e7-4709-b01b-d3d72787935a",
+      "name": "Wait2",
+      "webhookId": "3fd98f60-1f19-4ee3-b8f6-6152c35c089d"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "id": "b229669f-c324-4328-90e3-d05359b3a212",
+      "name": "Every 15 Min",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -5168,
+        784
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Skip if Empty2').item.json.template }}",
+                    "rightValue": "zm_meetingimidiate_",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "9c167fe6-749b-496e-9343-b4caafc2a58e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Immediate"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "60455bc5-e518-4fad-8e83-2c19642405fb",
+                    "leftValue": "={{ $json.template }}",
+                    "rightValue": "zm_meeting_booked_before_6_hour",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "zm_meeting_booked_before_6_hour"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d42e7844-1967-4e84-8b9e-7841a7cb0ae9",
+                    "leftValue": "={{ $json.template }}",
+                    "rightValue": "zm_meeting_booked_before_2_hour",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "zm_meeting_booked_before_2_hour"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a08fd40a-30e6-43bc-b941-9aab492d5c21",
+                    "leftValue": "={{ $json.template }}",
+                    "rightValue": "zm_meeting_booked_before_15_minutes",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "zm_meeting_booked_before_15_minutes"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "none"
+        }
+      },
+      "id": "266271be-91ff-4edf-aaaf-18f878c63439",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -4048,
+        752
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.chakrahq.com/v1/ext/plugin/whatsapp/44c9b8ff-cb9c-4cd6-a302-80d1b9d4c56d/api/v19.0/1008799495660939/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $json.phone }}\",\n  \"type\": \"template\",\n  \"template\": {\n    \"name\": \"caart5\",\n    \"language\": {\n      \"policy\": \"deterministic\",\n      \"code\": \"en_US\"\n    },\n    \"components\": [\n      {\n        \"type\": \"body\",\n        \"parameters\": [\n          {\n            \"type\": \"text\",\n            \"parameter_name\": \"name\",\n            \"text\": \"{{ $json.name }}\"\n          },\n          {\n            \"type\": \"text\",\n            \"parameter_name\": \"products\",\n            \"text\": \"{{ $json.products }}\"\n          },\n          {\n            \"type\": \"text\",\n            \"parameter_name\": \"total_price\",\n            \"text\": \"{{ $json.total_price }}\"\n          },\n          {\n            \"type\": \"text\",\n            \"parameter_name\": \"url\",\n            \"text\": \"{{ $json.url }}\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -3824,
+        576
+      ],
+      "id": "f8b6504a-aafb-4399-bf4a-71cab6fbe373",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UF2X9sRjQDFcKgzq",
+          "name": "chaqra hq"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Switch').item.json.template }}",
+                    "rightValue": "zm_meeting_booked_before_2_hour",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "007dee39-60d2-4ee7-8459-d70256713a8f"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "zm_meeting_booked_before_2_hour"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "ba1c1b38-82ae-47d5-af34-0691b1b49ed0",
+                    "leftValue": "={{ $('Switch').item.json.template }}",
+                    "rightValue": "zm_meeting_booked_before_6_hour",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "zm_meeting_booked_before_6_hour"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "0be7bf48-45d6-43e0-a477-3458d363f099",
+                    "leftValue": "={{ $('Switch').item.json.template }}",
+                    "rightValue": "zm_meeting_booked_before_15_minutes",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "zm_meeting_booked_before_15_minutes"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -3600,
+        952
+      ],
+      "id": "e16dfa34-c551-4949-bb0d-6ef574cf3192",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM",
+          "mode": "list",
+          "cachedResultName": "ai calling summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1977621441,
+          "mode": "list",
+          "cachedResultName": "whatapp follow up",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit#gid=1977621441"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Process & Filter Leads').item.json.name }}",
+            "Phone": "={{ $('Process & Filter Leads').item.json.phone }}",
+            "Company": "={{ $('Process & Filter Leads').item.json.company }}",
+            "Meeting Date": "={{ $('Process & Filter Leads').item.json.meetingDate }}",
+            "Meeting Time": "={{ $('Process & Filter Leads').item.json.meetingTime }}",
+            "6 hours": "=6 hour send,{{$now.setZone('Asia/Kolkata').toFormat('dd/MM/yyyy hh:mm:ss a')}}"
+          },
+          "matchingColumns": [
+            "Phone"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Date",
+              "displayName": "Meeting Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Time",
+              "displayName": "Meeting Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "immediate",
+              "displayName": "immediate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "6 hours",
+              "displayName": "6 hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "2 hours",
+              "displayName": "2 hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "15 min",
+              "displayName": "15 min",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "FALSE",
+              "displayName": "FALSE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "meet link",
+              "displayName": "meet link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "000b0331-fb92-4888-8ac8-f15ed1cebb2e",
+      "name": "Log to Sheet2",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3376,
+        880
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1HO47oLZuxcHJWdI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.chakrahq.com/v1/ext/plugin/whatsapp/44c9b8ff-cb9c-4cd6-a302-80d1b9d4c56d/api/v19.0/1008799495660939/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer yJjsglQwt413cYSv0nqLFwsa1G1j3zTKHrQUWZ6e6mw30da7P0zL2hhOQR7UnzRwGAcKYEoVJTbTY0hYBAtdrACTGVnoug6ug4XJVc9m4gshNWwFL06y9hlGW4dDy0Qp1ywRmS2i7eDTQ6Yg9ZfAnV73vOd7EsInEwpw58ZSVAq5OVPzE5OnKHhUoAcZC9QwlQiJwAU0r18gehzqI31guvDmKefcFviAc9tqnt0ZQVrzuo5cuPlt3fuP4dDbjUA"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $json.phone }}\",\n  \"type\": \"template\",\n  \"template\": {\n    \"name\": \"{{ $json.template }}\",\n    \"language\": { \"policy\": \"deterministic\", \"code\": \"en_US\" },\n    \"components\": [{\n      \"type\": \"body\",\n      \"parameters\": [\n        {\n          \"type\": \"text\",\n          \"parameter_name\": \"name\",\n          \"text\": \"{{ $json.name }}\"\n        },\n        {\n          \"type\": \"text\",\n          \"parameter_name\": \"company_name\",\n          \"text\": \"{{ $json.company }}\"\n        }\n      ]\n    }]\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "f15a9cc8-cb19-4d64-b391-f15f1d288d99",
+      "name": "Send Reminder1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -3824,
+        1160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.chakrahq.com/v1/ext/plugin/whatsapp/44c9b8ff-cb9c-4cd6-a302-80d1b9d4c56d/api/v19.0/1008799495660939/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer yJjsglQwt413cYSv0nqLFwsa1G1j3zTKHrQUWZ6e6mw30da7P0zL2hhOQR7UnzRwGAcKYEoVJTbTY0hYBAtdrACTGVnoug6ug4XJVc9m4gshNWwFL06y9hlGW4dDy0Qp1ywRmS2i7eDTQ6Yg9ZfAnV73vOd7EsInEwpw58ZSVAq5OVPzE5OnKHhUoAcZC9QwlQiJwAU0r18gehzqI31guvDmKefcFviAc9tqnt0ZQVrzuo5cuPlt3fuP4dDbjUA"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $json.phone }}\",\n  \"type\": \"template\",\n  \"template\": {\n    \"name\": \"{{ $json.template }}\",\n    \"language\": { \"policy\": \"deterministic\", \"code\": \"en_US\" },\n    \"components\": [{\n      \"type\": \"body\",\n      \"parameters\": [\n        {\n          \"type\": \"text\",\n          \"parameter_name\": \"name\",\n          \"text\": \"{{ $json.name }}\"\n        },\n        {\n          \"type\": \"text\",\n          \"parameter_name\": \"company_name\",\n          \"text\": \"{{ $json.company }}\"\n        }\n      ]\n    }]\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "5d082819-bda2-423d-8196-db8b9bab65d2",
+      "name": "Send Reminder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -3824,
+        968
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.chakrahq.com/v1/ext/plugin/whatsapp/44c9b8ff-cb9c-4cd6-a302-80d1b9d4c56d/api/v19.0/1008799495660939/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer yJjsglQwt413cYSv0nqLFwsa1G1j3zTKHrQUWZ6e6mw30da7P0zL2hhOQR7UnzRwGAcKYEoVJTbTY0hYBAtdrACTGVnoug6ug4XJVc9m4gshNWwFL06y9hlGW4dDy0Qp1ywRmS2i7eDTQ6Yg9ZfAnV73vOd7EsInEwpw58ZSVAq5OVPzE5OnKHhUoAcZC9QwlQiJwAU0r18gehzqI31guvDmKefcFviAc9tqnt0ZQVrzuo5cuPlt3fuP4dDbjUA"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $json.phone }}\",\n  \"type\": \"template\",\n  \"template\": {\n    \"name\": \"{{ $json.template }}\",\n    \"language\": { \"policy\": \"deterministic\", \"code\": \"en_US\" },\n    \"components\": [{\n      \"type\": \"body\",\n      \"parameters\": [\n        {\n          \"type\": \"text\",\n          \"parameter_name\": \"name\",\n          \"text\": \"{{ $json.name }}\"\n        },\n        {\n          \"type\": \"text\",\n          \"parameter_name\": \"company_name\",\n          \"text\": \"{{ $json.company }}\"\n        }\n      ]\n    }]\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "0073e799-fa7d-4cb1-a3f4-cd4a633d74e1",
+      "name": "Send Reminder2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -3824,
+        776
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\nif (!staticData.sentMessages) staticData.sentMessages = {};\n\nconst nowIST = $now.setZone('Asia/Kolkata');\nconst now = nowIST.toJSDate();\nconst istHour = nowIST.hour;\nconst todayStr = nowIST.toFormat('yyyy-MM-dd');\n\nif (istHour < 9 || istHour >= 21) {\n  return [{json:{skip:true, msg:'Outside IST business hours'}}];\n}\n\nfunction parseCSVLine(line) {\n  const result = []; let inQ = false, cur = '';\n  for (let c of line) {\n    if (c === '\"') inQ = !inQ;\n    else if (c === ',' && !inQ) { result.push(cur.trim()); cur = ''; }\n    else cur += c;\n  }\n  result.push(cur.trim());\n  return result;\n}\n\nfunction normalizeTime(t) {\n  t = (t||'').trim();\n  const m = t.match(/(\\d{1,2}):(\\d{2})\\s*(AM|PM)/i);\n  if (m) {\n    let h = parseInt(m[1]); const mn = m[2], p = m[3].toUpperCase();\n    if (p==='PM' && h!==12) h+=12; if (p==='AM' && h===12) h=0;\n    return h.toString().padStart(2,'0')+':'+mn;\n  }\n  return t;\n}\n\nfunction buildBody(phone, templateName, params) {\n  return {\n    messaging_product: 'whatsapp',\n    recipient_type: 'individual',\n    to: String(phone),\n    type: 'template',\n    template: {\n      name: templateName,\n      language: { code: 'en_US' },\n      components: [{ type: 'body', parameters: params.map(p => ({ type: 'text', text: String(p) })) }]\n    }\n  };\n}\n\n// ── KEY FIX: Value \"Immediate,18/06/2026 12:59:56 PM\" mein se sirf pehla part lo ──\n// Sheet mein value format hai: \"Immediate,dd/MM/yyyy hh:mm:ss a\"\n// Ya purani entries mein sirf: \"Immediate\" / \"6 hour send\" etc.\n// Isliye pehle comma se pehla part extract karo, trim karo, lowercase karo\nfunction extractStageValue(raw) {\n  if (!raw) return '';\n  // Pehle comma se pehle ka hissa lo (timestamp hata do)\n  return raw.split(',')[0].trim().toLowerCase();\n}\n\n// ── Google Calendar (safe fallback) ───────────────────────────────────────────\nlet calItems = [];\ntry {\n  calItems = ($('Get Calendar Events').first().json.items) || [];\n} catch(e) {\n  calItems = [];\n}\n\nfunction findMeetLink(mDate, mTime) {\n  if (!calItems.length) return '';\n  const t = normalizeTime(mTime);\n  const mDT = new Date(mDate.replace(/\\//g,'-')+'T'+t+':00+05:30');\n  for (const ev of calItems) {\n    if (!ev.hangoutLink) continue;\n    const evStart = (ev.start && (ev.start.dateTime || ev.start.date)) || '';\n    if (!evStart) continue;\n    const evDT = new Date(evStart);\n    const diffMin = Math.abs(evDT - mDT) / 60000;\n    if (diffMin <= 60) return ev.hangoutLink;\n  }\n  return '';\n}\n\n// ── Parse WA Log Sheet ────────────────────────────────────────────────────────\nconst logCSV = $('Fetch WA Log Sheet1').first().json.data;\nconst logLines = logCSV.split('\\n');\nconst logHeaders = parseCSVLine(logLines[0]);\n\nconsole.log('WA Log Sheet Headers:', JSON.stringify(logHeaders));\n\nconst logSent = { immediate: new Set(), '6hr': new Set(), '2hr': new Set(), '15min': new Set() };\n\nfor (let i = 1; i < logLines.length; i++) {\n  if (!logLines[i].trim()) continue;\n  const vals = parseCSVLine(logLines[i]);\n  const r = {};\n  logHeaders.forEach((h, idx) => { r[h] = (vals[idx]||'').replace(/^\"|\"$/g,''); });\n\n  const p = (r['Phone']||'').replace(/[^0-9]/g,'');\n  if (!p) continue;\n\n  // extractStageValue removes timestamp after comma, lowercases, trims\n  const immVal = extractStageValue(r['immediate'] || r['Immediate'] || '');\n  const val6hr = extractStageValue(r['6 hours']   || r['6 Hours']   || '');\n  const val2hr = extractStageValue(r['2 hours']   || r['2 Hours']   || '');\n  const val15  = extractStageValue(r['15 min']    || r['15 Min']    || '');\n\n  // Match karo — \"immediate\", \"6 hour send\", \"2 hour send\", \"15 min send\"\n  if (immVal === 'immediate')      logSent.immediate.add(p);\n  if (val6hr === '6 hour send')    logSent['6hr'].add(p);\n  if (val2hr === '2 hour send')    logSent['2hr'].add(p);\n  if (val15  === '15 min send')    logSent['15min'].add(p);\n}\n\nconsole.log('logSent immediate count:', logSent.immediate.size);\nconsole.log('logSent 6hr count:', logSent['6hr'].size);\nconsole.log('logSent 2hr count:', logSent['2hr'].size);\nconsole.log('logSent 15min count:', logSent['15min'].size);\n\n// ── Parse Main Sheet ──────────────────────────────────────────────────────────\nconst csvText = $('Fetch Google Sheet').first().json.data;\nconst lines = csvText.split('\\n');\nconst headers = lines[0].split(',').map(h => h.trim().replace(/\"/g,''));\nconst rows = [];\nfor (let i = 1; i < lines.length; i++) {\n  if (!lines[i].trim()) continue;\n  const vals = parseCSVLine(lines[i]);\n  const row = {};\n  headers.forEach((h, idx) => { row[h] = (vals[idx]||'').replace(/^\"|\"$/g,''); });\n  rows.push(row);\n}\n\n// ── Filter: booked=TRUE, meetingDate >= today ─────────────────────────────────\nconst todayDT = new Date(todayStr+'T00:00:00+05:30');\nconst booked = rows.filter(r => {\n  if ((r['appointment booked or not']||'').trim().toUpperCase() !== 'TRUE') return false;\n  const mDate = (r['Meeting date']||'').trim();\n  const phone = (r['Proper Phone Number']||r['Phone']||'').replace(/[^0-9]/g,'');\n  if (!mDate||!phone||phone.length<10) return false;\n  const dateDT = new Date(mDate.replace(/\\//g,'-')+'T00:00:00+05:30');\n  return !isNaN(dateDT.getTime()) && dateDT >= todayDT;\n});\n\nconsole.log('Booked leads today or future:', booked.length);\n\nconst toSend = [];\nconst sentAt = nowIST.toFormat('dd/MM/yyyy hh:mm:ss a');\n\nfor (const row of booked) {\n  const phone = (row['Proper Phone Number']||row['Phone']||'').replace(/[^0-9]/g,'');\n  if (!phone||phone.length<10) continue;\n  const name    = (row['First Name']||'Friend').split(' ')[0];\n  const company = (row['Company Name']||'Your Company').trim();\n  const mDate   = (row['Meeting date']||'').trim();\n  const mTime   = (row['Meeting time']||'').trim();\n\n  let mDT;\n  try { mDT = new Date(mDate.replace(/\\//g,'-')+'T'+normalizeTime(mTime)+':00+05:30'); }\n  catch(e) { continue; }\n  if (isNaN(mDT.getTime())) continue;\n  const diff = (mDT - now) / 60000;\n\n  const meetLink = findMeetLink(mDate, mTime);\n\n  // ── IMMEDIATE ──\n  const imKey = phone + '_immediate';\n  if (!logSent.immediate.has(phone) && !staticData.sentMessages[imKey]) {\n    toSend.push({\n      apiBody: buildBody(phone, 'zm_meetingimidiate_', [name, mDate, mTime]),\n      phone, name, company, meetingDate: mDate, meetingTime: mTime, meetLink,\n      template: 'zm_meetingimidiate_', messageType: 'Immediate', sentAt\n    });\n    staticData.sentMessages[imKey] = nowIST.toISO();\n  }\n\n  // ── REMINDERS (only if meeting still future) ──\n  if (mDT > now) {\n    const k6 = phone + '_6hr';\n    if (diff>=330 && diff<=390 && !logSent['6hr'].has(phone) && !staticData.sentMessages[k6]) {\n      toSend.push({ apiBody: buildBody(phone,'zm_meeting_booked_before_6_hour',[name,company]), phone,name,company,meetingDate:mDate,meetingTime:mTime,meetLink,template:'zm_meeting_booked_before_6_hour',messageType:'6 Hours Before',sentAt });\n      staticData.sentMessages[k6] = nowIST.toISO();\n    }\n    const k2 = phone + '_2hr';\n    if (diff>=90 && diff<=150 && !logSent['2hr'].has(phone) && !staticData.sentMessages[k2]) {\n      toSend.push({ apiBody: buildBody(phone,'zm_meeting_booked_before_2_hour',[name,company]), phone,name,company,meetingDate:mDate,meetingTime:mTime,meetLink,template:'zm_meeting_booked_before_2_hour',messageType:'2 Hours Before',sentAt });\n      staticData.sentMessages[k2] = nowIST.toISO();\n    }\n    const k15 = phone + '_15min';\n    if (diff>=0 && diff<=45 && !logSent['15min'].has(phone) && !staticData.sentMessages[k15]) {\n      toSend.push({ apiBody: buildBody(phone,'zm_meeting_booked_before_15_minutes',[name,company]), phone,name,company,meetingDate:mDate,meetingTime:mTime,meetLink,template:'zm_meeting_booked_before_15_minutes',messageType:'15 Minutes Before',sentAt });\n      staticData.sentMessages[k15] = nowIST.toISO();\n    }\n  }\n}\n\nconsole.log('Messages to send this run:', toSend.length);\n\nif (toSend.length === 0) return [{json:{skip:true, msg:'No messages to send'}}];\nreturn toSend.map(i => ({json: i}));"
+      },
+      "id": "ad1b48bb-99cf-4510-bdb9-82384b230063",
+      "name": "Process & Filter Leads1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -4496,
+        784
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/export?format=csv&gid=957332214",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "3e385926-41f7-4c92-b3ea-ff71752a7f50",
+      "name": "Fetch Google Sheet",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -4944,
+        784
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM",
+          "mode": "list",
+          "cachedResultName": "ai calling summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1977621441,
+          "mode": "list",
+          "cachedResultName": "whatapp follow up",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit#gid=1977621441"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Phone": "={{ $('Skip if Empty2').item.json.phone }}",
+            "Name": "={{ $('Skip if Empty2').item.json.name }}",
+            "Company": "={{ $('Skip if Empty2').item.json.company }}",
+            "Meeting Date": "={{ $('Skip if Empty2').item.json.meetingDate }}",
+            "Meeting Time": "={{ $('Skip if Empty2').item.json.meetingTime }}",
+            "15 min": "=15 min send,{{$now.setZone('Asia/Kolkata').toFormat('dd/MM/yyyy hh:mm:ss a')}}"
+          },
+          "matchingColumns": [
+            "Phone"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Date",
+              "displayName": "Meeting Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Time",
+              "displayName": "Meeting Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "immediate",
+              "displayName": "immediate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "6 hours",
+              "displayName": "6 hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "2 hours",
+              "displayName": "2 hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "15 min",
+              "displayName": "15 min",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FALSE",
+              "displayName": "FALSE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "meet link",
+              "displayName": "meet link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3376,
+        1072
+      ],
+      "id": "5ba8e333-eebb-4997-b0be-3dd542d2e126",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "krvxNUzdvsQCYXz1",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.skip }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "notEquals"
+              },
+              "id": "88c8d748-0096-4881-a212-b0cd0f0ecbab"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d01e0af7-c2f6-4fbe-9412-f26486e51a22",
+      "name": "Skip if Empty2",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        -4272,
+        784
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM",
+          "mode": "list",
+          "cachedResultName": "ai calling summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1977621441,
+          "mode": "list",
+          "cachedResultName": "whatapp follow up",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit#gid=1977621441"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Skip if Empty2').item.json.name }}",
+            "Phone": "={{ $('Skip if Empty2').item.json.phone }}",
+            "Company": "={{ $('Skip if Empty2').item.json.company }}",
+            "Meeting Date": "={{ $('Skip if Empty2').item.json.meetingDate }}",
+            "Meeting Time": "={{ $('Skip if Empty2').item.json.meetingTime }}",
+            "immediate": "={{ $('Switch').item.json.messageType }},{{$now.setZone('Asia/Kolkata').toFormat('dd/MM/yyyy hh:mm:ss a')}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Date",
+              "displayName": "Meeting Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Time",
+              "displayName": "Meeting Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "immediate",
+              "displayName": "immediate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "6 hours",
+              "displayName": "6 hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "2 hours",
+              "displayName": "2 hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "15 min",
+              "displayName": "15 min",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "FALSE",
+              "displayName": "FALSE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "meet link",
+              "displayName": "meet link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "8ef25854-af35-4e1b-bebb-6075a0b50394",
+      "name": "Log to Sheet3",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3600,
+        576
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1HO47oLZuxcHJWdI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM",
+          "mode": "list",
+          "cachedResultName": "ai calling summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1977621441,
+          "mode": "list",
+          "cachedResultName": "whatapp follow up",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit#gid=1977621441"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Process & Filter Leads').item.json.name }}",
+            "Phone": "={{ $('Process & Filter Leads').item.json.phone }}",
+            "Company": "={{ $('Process & Filter Leads').item.json.company }}",
+            "Meeting Date": "={{ $('Process & Filter Leads').item.json.meetingDate }}",
+            "Meeting Time": "={{ $('Process & Filter Leads').item.json.meetingTime }}",
+            "2 hours": "=2 hour send,{{$now.setZone('Asia/Kolkata').toFormat('dd/MM/yyyy hh:mm:ss a')}}"
+          },
+          "matchingColumns": [
+            "Phone"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Date",
+              "displayName": "Meeting Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Time",
+              "displayName": "Meeting Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "immediate",
+              "displayName": "immediate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "6 hours",
+              "displayName": "6 hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "2 hours",
+              "displayName": "2 hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "15 min",
+              "displayName": "15 min",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "FALSE",
+              "displayName": "FALSE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "d26361db-d91d-4983-b073-c41244593d7a",
+      "name": "Log to Sheet4",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3376,
+        688
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1HO47oLZuxcHJWdI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/export?format=csv&gid=1977621441",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "3733c971-1b47-4048-83a1-e71be8af7c60",
+      "name": "Fetch WA Log Sheet1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -4720,
+        784
+      ]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "10GiR622bC5Iu-f4aDt8ioxynraqsxa_FNe2HyEpTjNM",
+          "mode": "list",
+          "cachedResultName": "June 23 2026",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10GiR622bC5Iu-f4aDt8ioxynraqsxa_FNe2HyEpTjNM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Master",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10GiR622bC5Iu-f4aDt8ioxynraqsxa_FNe2HyEpTjNM/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -5168,
+        -696
+      ],
+      "id": "90654fd5-b676-4320-80ce-860597cd4f5a",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "t2wvwsjfPj0pnqOZ",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c111fe48-38bf-45aa-aa09-64da5d287f6a",
+              "leftValue": "={{ new Date().toLocaleString('en-US', {timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false}) }}",
+              "rightValue": 8,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "f6fe1c6a-e91c-4bc8-b551-0416a84d936c",
+              "leftValue": "={{ parseInt(new Date().toLocaleString('en-US',              {timeZone: 'Asia/Kolkata', hour: '2-digit',              hour12: false})) }}",
+              "rightValue": 23,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -4944,
+        -696
+      ],
+      "id": "b1c44573-8428-44a2-aaa0-8fd8222bd667",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1NEEmrQhRC0cGLyYKa0qTr5e72Iub38_tZFs4l37PwTk",
+          "mode": "list",
+          "cachedResultName": "Form Submission Outbound Caller",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NEEmrQhRC0cGLyYKa0qTr5e72Iub38_tZFs4l37PwTk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NEEmrQhRC0cGLyYKa0qTr5e72Iub38_tZFs4l37PwTk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now.format('yyyy-MM-dd hh:mm a') }}",
+            "Name": "={{ $json.Name }}",
+            "Phone": "={{ $json['Phone Number'] }}",
+            "Email": "={{ $json.Email }}",
+            "Company": "={{ $json['Company Name'] }}",
+            "Role": "={{ $json.Role }}",
+            "Request": "={{ $json.Request }}",
+            "Company Size": "={{ $json['Company Size'] }}",
+            "Status": "Incorrect Phone #"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Request",
+              "displayName": "Request",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Size",
+              "displayName": "Company Size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service Interest",
+              "displayName": "Service Interest",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Motivation",
+              "displayName": "Motivation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Past Experience",
+              "displayName": "Past Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Intent?",
+              "displayName": "Intent?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -4048,
+        -864
+      ],
+      "id": "05f35b6d-be64-4d6e-9609-d517a46d78b2",
+      "name": "Log Incorrect Phone1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1HO47oLZuxcHJWdI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e68a68dc-720b-423e-84f5-1b7aa9238daa",
+              "leftValue": "={{ $json[\"Phone Number\"] }}",
+              "rightValue": "incorrect format",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -4272,
+        -768
+      ],
+      "id": "2cfd1c08-9dbb-424d-91fd-3a4322250ce1",
+      "name": "Incorrect Phone?1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.vapi.ai/call",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"assistantId\": \"87c21948-884d-4e20-82e2-abd208c1ae0b\",\n  \"phoneNumberId\": \"8bdee326-7e7e-4ca4-9974-c4772bce70b6\",\n  \"customers\": [\n    {\n      \"number\": \"+{{ $json.Phone }}\"\n    }\n  ],\n  \"assistantOverrides\": {\n    \"variableValues\": {\n      \"lead_name\": \"{{ $json.firstName }}\",\n      \"email\" : \"{{ $json.Email }}\"\n    }\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -4048,
+        -672
+      ],
+      "id": "d1d4a538-eb3a-49e4-a9ae-b6840b1b5761",
+      "name": "Call Lead1",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "7AaEj1Y2j92fOd7k",
+          "name": "vapi"
+        },
+        "httpHeaderAuth": {
+          "id": "BG9gnomzBvNUfDN8",
+          "name": "vapi 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -3824,
+        -672
+      ],
+      "id": "e28d5e5b-298b-489f-bfd2-00802851d076",
+      "name": "Wait3",
+      "webhookId": "7f524fb2-74b6-4b8e-b9eb-8fbc78c891fa"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.vapi.ai/call/{{ $('Call Lead1').item.json.results[0].id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -3600,
+        -672
+      ],
+      "id": "0270e93d-76f0-4a58-a697-cd48c2907d1c",
+      "name": "Get Call Details1",
+      "executeOnce": true,
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "9cEdqWv7vPJ8yPEt",
+          "name": "Bearer Auth account"
+        },
+        "httpHeaderAuth": {
+          "id": "BG9gnomzBvNUfDN8",
+          "name": "vapi 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "73716a76-22fa-4f8c-880f-b76350b436f9",
+              "leftValue": "={{ $json.endedReason }}",
+              "rightValue": "voicemail",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2928,
+        -792
+      ],
+      "id": "6848b2df-060b-4b47-9c5b-20371430af8f",
+      "name": "Voicemail?1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "30c7ebf4-6de9-49f3-9a27-b7f3a7e2b558",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ended",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -3152,
+        -744
+      ],
+      "id": "a48b6a20-e504-4496-a84c-323df51ccb16",
+      "name": "Ended?1"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -2928,
+        -576
+      ],
+      "id": "0e0ae953-52fa-44e6-b3a4-6c7593d651fc",
+      "name": "Polling1",
+      "webhookId": "2c866267-82c9-4178-8f2f-fc4040a7fb22"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -3376,
+        -744
+      ],
+      "id": "48053cdc-e524-4274-9856-76c5dba336d2",
+      "name": "Limit1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -4496,
+        -696
+      ],
+      "id": "4f9267a6-8e89-4d61-ac77-9ff6db497d0b",
+      "name": "Loop Over Items3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me3",
+      "typeVersion": 1,
+      "position": [
+        -2480,
+        -648
+      ],
+      "id": "0948f29a-042c-451a-b380-13ee01333d94"
+    },
+    {
+      "parameters": {
+        "jsCode": "const itemsOut = [];\n\nfor (const item of items) {\n  const fullName = (item.json.Name || \"\").trim();\n\n  // नाम को स्पेस से अलग करो\n  const parts = fullName.split(/\\s+/).filter(Boolean);\n\n  let firstName = \"\";\n\n  // पहला ऐसा शब्द खोजो जिसकी length >= 4 हो\n  for (const part of parts) {\n    if (part.length >= 4) {\n      firstName = part;\n      break;\n    }\n  }\n\n  // अगर कोई भी 4+ characters वाला शब्द नहीं मिला\n  if (!firstName) {\n    if (parts.length > 1) {\n      firstName = parts[1]; // दूसरा शब्द\n    } else if (parts.length > 0) {\n      firstName = parts[0]; // पहला शब्द\n    }\n  }\n\n  item.json.firstName = firstName;\n\n  itemsOut.push(item);\n}\n\nreturn itemsOut;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -4720,
+        -696
+      ],
+      "id": "c9c25f3b-5061-452e-8765-a9458ce8ed08",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM",
+          "mode": "list",
+          "cachedResultName": "ai calling summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 957332214,
+          "mode": "list",
+          "cachedResultName": "PAN INDIA LEADS - 2026 - Ai Calling",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WmF3Cs69PS8wV6vNC9oulKevjD19im2ODoX_2tZr0fM/edit#gid=957332214"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Phone": "={{ $('Loop Over Items3').item.json.Phone }}",
+            "name": "={{ $('Loop Over Items3').item.json.Name }}",
+            "Email": "={{ $('Loop Over Items3').item.json.Email }}",
+            "City": "={{ $('Loop Over Items3').item.json.City }}",
+            "Company Name": "={{ $('Loop Over Items3').item.json[\"Company Name\"] }}",
+            "Job Title": "={{ $('Loop Over Items3').item.json[\"Job Title\"] }}",
+            "Website": "={{ $('Loop Over Items3').item.json.Website }}",
+            "Have you launched your product?": "={{ $('Loop Over Items3').item.json[\"Have you launched your product?\"] }}",
+            "What do you sell?": "={{ $('Loop Over Items3').item.json[\"What do you sell?\"] }}",
+            "Where do you sell?": "={{ $('Loop Over Items3').item.json[\"Where do you sell?\"] }}",
+            "In which locations do you sell?": "={{ $('Loop Over Items3').item.json[\"In which locations do you sell?\"] }}",
+            "Are you running Meta ads?": "={{ $('Loop Over Items3').item.json[\"Are you running Meta ads?\"] }}",
+            "What is your team size?": "={{ $('Loop Over Items3').item.json[\"What is your team size?\"] }}",
+            "When do you plan to start Celebrity Endorsement?": "={{ $('Loop Over Items3').item.json[\"When do you plan to start Celebrity Endorsement?\"] }}",
+            "Your Product / Service Category?": "={{ $('Loop Over Items3').item.json[\"Your Product / Service Category?\"] }}",
+            "Proper Phone Number": "={{ $('Loop Over Items3').item.json.Phone }}",
+            "First Name": "={{ $('Code in JavaScript1').item.json.firstName }}",
+            "Meeting time": "={{ $('Ended?1').item.json.artifact.structuredOutputs[\"9efac132-10ea-4127-a0c4-d8f1c746b9f8\"].result }}",
+            "Meeting date": "={{ $('Ended?1').item.json.artifact.structuredOutputs[\"fc3c1520-4e0d-44ad-8344-33ef41d70df5\"].result }}",
+            "Call Status": "={{ $('Ended?1').item.json.artifact.structuredOutputs[\"0bfc1a02-c709-4b36-b3b0-d6fd21e96d36\"].result }}",
+            "Summary": "={{ $('Ended?1').item.json.artifact.structuredOutputs[\"021114f2-6b3d-4f5a-8f2b-35b9d5dbaab2\"].result }}",
+            "appointment booked or not": "={{ $('Ended?1').item.json.artifact.structuredOutputs[\"3a5baab2-c984-40f4-bad4-71a7d36787a0\"].result }}",
+            "Time": "={{$now.setZone('Asia/Kolkata').toFormat('dd/MM/yyyy hh:mm:ss a')}}",
+            "Audio Link": "=https://dashboard.vapi.ai/calls/{{ $json.id }}",
+            "adset_name": "={{ $('Loop Over Items3').item.json.adset_name }}"
+          },
+          "matchingColumns": [
+            "Phone"
+          ],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Have you launched your product?",
+              "displayName": "Have you launched your product?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "What do you sell?",
+              "displayName": "What do you sell?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Where do you sell?",
+              "displayName": "Where do you sell?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "In which locations do you sell?",
+              "displayName": "In which locations do you sell?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Are you running Meta ads?",
+              "displayName": "Are you running Meta ads?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "What is your team size?",
+              "displayName": "What is your team size?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "When do you plan to start Celebrity Endorsement?",
+              "displayName": "When do you plan to start Celebrity Endorsement?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Your Product / Service Category?",
+              "displayName": "Your Product / Service Category?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Proper Phone Number",
+              "displayName": "Proper Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting date",
+              "displayName": "Meeting date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting time",
+              "displayName": "Meeting time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Call Status",
+              "displayName": "Call Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "appointment booked or not",
+              "displayName": "appointment booked or not",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Audio Link",
+              "displayName": "Audio Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "adset_name",
+              "displayName": "adset_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ZoomMantra Feedback AI QC ",
+              "displayName": "ZoomMantra Feedback AI QC ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " TEam action",
+              "displayName": " TEam action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Deepak Action",
+              "displayName": "Deepak Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TEam action",
+              "displayName": "TEam action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Allocated to ",
+              "displayName": "Allocated to ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "meating by team",
+              "displayName": "meating by team",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Meeting date Vishal",
+              "displayName": "Meeting date Vishal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Meeting time Vishal",
+              "displayName": "Meeting time Vishal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2704,
+        -864
+      ],
+      "id": "45506b5f-a32f-4ffa-8154-368be3744b82",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1HO47oLZuxcHJWdI",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Incorrect Phone?": {
+      "main": [
+        [
+          {
+            "node": "Log Incorrect Phone",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Lead": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get Call Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Call Details": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ended?": {
+      "main": [
+        [
+          {
+            "node": "Voicemail?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Polling",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Polling": {
+      "main": [
+        [
+          {
+            "node": "Get Call Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Voicemail?": {
+      "main": [
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Ended?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Incorrect Phone?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every 15 Minutes2": {
+      "main": [
+        [
+          {
+            "node": "Fetch Leads Sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Leads Sheet1": {
+      "main": [
+        [
+          {
+            "node": "Fetch Log Sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Log Sheet1": {
+      "main": [
+        [
+          {
+            "node": "Process FALSE Leads1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process FALSE Leads1": {
+      "main": [
+        [
+          {
+            "node": "Skip if Empty1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip if Empty1": {
+      "main": [
+        [
+          {
+            "node": "Nothing To Do1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp ChakraHQ1": {
+      "main": [
+        [
+          {
+            "node": "Log to Sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log to Sheet1": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items2": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send WhatsApp ChakraHQ1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Replace Me2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every 15 Min": {
+      "main": [
+        [
+          {
+            "node": "Fetch Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Reminder2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Reminder1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Log to Sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Log to Sheet4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log to Sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Reminder1": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Reminder": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Reminder2": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process & Filter Leads1": {
+      "main": [
+        [
+          {
+            "node": "Skip if Empty2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Fetch WA Log Sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip if Empty2": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch WA Log Sheet1": {
+      "main": [
+        [
+          {
+            "node": "Process & Filter Leads1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Incorrect Phone?1": {
+      "main": [
+        [
+          {
+            "node": "Log Incorrect Phone1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Lead1": {
+      "main": [
+        [
+          {
+            "node": "Wait3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait3": {
+      "main": [
+        [
+          {
+            "node": "Get Call Details1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Call Details1": {
+      "main": [
+        [
+          {
+            "node": "Limit1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Voicemail?1": {
+      "main": [
+        [
+          {
+            "node": "Replace Me3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ended?1": {
+      "main": [
+        [
+          {
+            "node": "Voicemail?1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Polling1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Polling1": {
+      "main": [
+        [
+          {
+            "node": "Get Call Details1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit1": {
+      "main": [
+        [
+          {
+            "node": "Ended?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items3": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Incorrect Phone?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me3": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Replace Me3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "MLrBlYbdyvZoujai",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "c730bbfc-8cb5-4447-8b55-7f8d2668e7f7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6ce26c63596f0cc4323563c529acfca0cccb0e57f6533d79a60a42c9ff862ae7"
+  },
+  "id": "WvyStkHOcePaM8hK",
+  "tags": []
+}
